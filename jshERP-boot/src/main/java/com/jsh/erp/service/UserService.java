@@ -62,6 +62,7 @@ public class UserService {
     @Value("${tenant.tryDayLimit}")
     private Integer tryDayLimit;
 
+
     public User getUser(long id)throws Exception {
         User result=null;
         try{

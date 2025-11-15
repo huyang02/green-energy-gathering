@@ -23,14 +23,13 @@
         </a-input-password>
       </a-form-item>
 
-      <a-row :gutter="0" v-if="checkcodeFlag==='1'">
+      <a-row :gutter="0" v-show="checkcodeFlag==='1'">
         <a-col :span="14">
           <a-form-item>
             <a-input
               v-decorator="['inputCode',{initialValue:'', rules: validatorRules.inputCode.rules}]"
               size="large"
               type="text"
-              default-value=""
               placeholder="请输入验证码">
               <a-icon slot="prefix" type="smile" :style="{ color: 'rgba(0,0,0,.25)' }"/>
             </a-input>
@@ -111,8 +110,8 @@
         },
         validatorRules:{
           loginName:{rules: [{ required: true, message: '请输入用户名!'},{validator: this.handleLoginName}]},
-          password:{rules: [{ required: true, message: '请输入密码!',validator: 'click'}]},
-          inputCode:{rules: [{ required: true, message: '请输入验证码!',validator: 'click'}]}
+          password:{rules: [{ required: true, message: '请输入密码!'}]},
+          inputCode:{rules: [{ validator: this.validateInputCode }]}
         },
         verifiedCode:"",
         inputCodeContent:"", //20200510 cfm: 为方便测试，不输入验证码可 ""-->"xxxx"
@@ -173,6 +172,14 @@
           this.loginType = 0
         } else {
           this.loginType = 1
+        }
+        callback()
+      },
+      validateInputCode(rule, value, callback) {
+        if (this.checkcodeFlag === '1') {
+          if (!value) {
+            return callback(new Error('请输入验证码!'))
+          }
         }
         callback()
       },
@@ -289,8 +296,9 @@
           description: ((err.response || {}).data || {}).message || err.message || err.data.message || "请求出现错误，请稍后再试",
           duration: 4,
         });
-        //验证码刷新
-        this.form.setFieldsValue({'inputCode':''})
+        if (this.form && typeof this.form.getFieldValue === 'function' && this.form.getFieldValue('inputCode') !== undefined) {
+          this.form.setFieldsValue({'inputCode':''})
+        }
         this.handleChangeCheckCode()
         this.loginBtn = false;
       },
@@ -340,7 +348,7 @@
         this.$nextTick(() => {
           if (this.$route.params.username) {
             this.form.setFieldsValue({
-              'username': this.$route.params.username
+              'loginName': this.$route.params.username
             });
           }
         })

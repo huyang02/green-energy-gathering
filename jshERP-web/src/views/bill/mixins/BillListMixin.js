@@ -453,6 +453,18 @@ export const BillListMixin = {
         }
         this.loading = false
         this.onClearSelected()
+      }).catch((error) => {
+        this.loading = false
+        console.error('加载数据失败:', error)
+        console.error('请求URL:', this.url.list)
+        console.error('请求参数:', params)
+        if (error.response) {
+          console.error('响应状态:', error.response.status)
+          console.error('响应数据:', error.response.data)
+          this.$message.error(`加载数据失败: ${error.response.data.message || error.response.statusText}`)
+        } else {
+          this.$message.error('网络请求失败，请检查后端服务是否正常运行')
+        }
       })
     },
     myHandleAdd() {

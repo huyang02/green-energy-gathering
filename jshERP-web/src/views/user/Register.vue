@@ -33,15 +33,14 @@
         <a-input-password size="large" type="password" autocomplete="false" placeholder="确认密码"></a-input-password>
       </a-form-item>
 
-      <a-row :gutter="0" v-if="checkcodeFlag==='1'">
+      <a-row :gutter="0" v-show="checkcodeFlag==='1'">
         <a-col :span="14">
           <a-form-item
             fieldDecoratorId="inputCode"
-            :fieldDecoratorOptions="{rules: [{ required: true, message: '验证码不能为空'}, { validator: this.handleInputCode}], validateTrigger: ['change', 'blur'], validateFirst: true}">
+            :fieldDecoratorOptions="{rules: [{ validator: this.validateInputCodeRegister }], validateTrigger: ['change', 'blur'], validateFirst: true}">
             <a-input
               size="large"
               type="text"
-              default-value=""
               placeholder="请输入验证码">
               <a-icon slot="prefix" type="smile" :style="{ color: 'rgba(0,0,0,.25)' }"/>
             </a-input>
@@ -231,7 +230,12 @@
         this.state.passwordLevelChecked = false
       },
 
-      handleInputCode(rule, value, callback) {
+      validateInputCodeRegister(rule, value, callback) {
+        if (this.checkcodeFlag === '1') {
+          if (!value) {
+            return callback(new Error('验证码不能为空'))
+          }
+        }
         callback()
       },
 
@@ -266,8 +270,9 @@
                   description: res.data.message || "注册失败",
                   duration: 2
                 });
-                //验证码刷新
-                this.form.setFieldsValue({'inputCode':''})
+                if (this.form && typeof this.form.getFieldValue === 'function' && this.form.getFieldValue('inputCode') !== undefined) {
+                  this.form.setFieldsValue({'inputCode':''})
+                }
                 this.handleChangeCheckCode()
                 that.registerBtn = false
               }

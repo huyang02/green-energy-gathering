@@ -143,7 +143,7 @@ export const JeecgListMixin = {
       return filterObj(param);
     },
     getQueryField() {
-      var str = "id,";
+      var str = "id";
       this.columns.forEach(function (value) {
         str += "," + value.dataIndex;
       });

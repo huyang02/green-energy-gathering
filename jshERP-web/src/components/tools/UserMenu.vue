@@ -41,8 +41,8 @@
       </a-tooltip>
     </span>
     <header-notice class="action"/>
-    <a-dropdown>
-      <span v-if="isDesktop()" class="action ant-dropdown-link user-dropdown-menu">
+    <a-dropdown v-if="isDesktop()">
+      <span class="action ant-dropdown-link user-dropdown-menu">
         <a-icon type="down-circle"/>
         <span style="margin-left:4px">欢迎您，{{ nickname() }}</span>
       </span>
@@ -187,8 +187,16 @@
         }
       },
       filterOption(input, option) {
-        if(option && option.componentOptions && option.componentOptions.children && option.componentOptions.children[0]) {
-          return option.componentOptions.children[0].text.toLowerCase().indexOf(input.toLowerCase()) >= 0
+        try {
+          if (!option || !option.componentOptions || !option.componentOptions.children) {
+            return false
+          }
+          const children = option.componentOptions.children
+          const text = children && children[0] && children[0].text
+          return (text || '').toLowerCase().indexOf(input.toLowerCase()) >= 0
+        } catch (e) {
+          console.error('filterOption error:', e)
+          return false
         }
       },
       // update_begin author:sunjianlei date:20191230 for: 解决外部链接打开失败的问题

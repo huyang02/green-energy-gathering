@@ -74,10 +74,16 @@ export const BillModalMixin = {
     this.minWidth = realScreenWidth<1500?1150:1500
   },
   mounted() {
-    document.getElementById(this.prefixNo).addEventListener('keydown', this.handleOkKey)
+    const el = document.getElementById(this.prefixNo)
+    if(el){
+      el.addEventListener('keydown', this.handleOkKey)
+    }
   },
   beforeDestroy() {
-    document.getElementById(this.prefixNo).removeEventListener('keydown', this.handleOkKey)
+    const el = document.getElementById(this.prefixNo)
+    if(el){
+      el.removeEventListener('keydown', this.handleOkKey)
+    }
   },
   computed: {
     readOnly: function() {
