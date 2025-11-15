@@ -2,17 +2,13 @@
   <div class="back-layout">
     <div id="userLayout" :class="['user-layout-wrapper', device]">
       <div class="container">
-        <div class="poster-img">
-          <img src="/static/rightImg.png?v=320">
-        </div>
         <div class="right-form">
           <div class="top">
             <div class="header">
               <a-row>
                 <a-col>
                   <a href="/">
-                    <span class="title">{{systemTitle}}</span>
-                    <small class="desc">V3.5</small>
+                    <span class="title">登录</span>
                   </a>
                 </a-col>
               </a-row>
@@ -23,28 +19,7 @@
       </div>
     </div>
     <div class="footer" v-if="device === 'desktop'">
-      <div class="third-party-platform" v-if="isShowRight">
-        <div class="platform-info" @click="openAndroid()">
-          <img src="/static/Android.png" style="height:30px" >
-          <span>安卓版</span>
-        </div>
-        <div style="width:50px"></div>
-        <div class="platform-info" @click="openIPhone()">
-          <img src="/static/iPhone.png" style="height:30px" >
-          <span>iPhone版</span>
-        </div>
-        <div style="width:50px"></div>
-        <div class="platform-info" @click="openMiniProgram()">
-          <img src="/static/mini-program.png" style="height:30px" >
-          <span>小程序版</span>
-        </div>
-      </div>
-      <p>
-        <span v-if="this.isShowRight">管伊佳科技</span>
-        © 2015-2030 {{systemTitle}} - All Right Reserved 版权所有
-        <a style="color:#00458a; padding-right: 10px" :href="systemUrl" target="_blank">官方网站</a>
-        <span v-if="this.isShowRight"><a href="http://beian.miit.gov.cn/" target="_blank">苏ICP备2021042833号</a></span>
-      </p>
+      <p>仅作团队作品演示作用</p>
     </div>
     <a-modal v-model="isAndroidShow" title="微信扫一扫下载安卓版" width="200" centered>
       <template slot="footer">
@@ -134,7 +109,7 @@
   }
   #userLayout.user-layout-wrapper.mobile {
     position: fixed;
-    left: 6%;
+    right: 6%;
     top: 10%;
     margin-left: 0px;
   }
@@ -161,9 +136,10 @@
 <style lang="less" scoped>
   #userLayout.user-layout-wrapper {
     position: fixed;
-    left: 50%;
+    right: 6%;
     top: 12%;
-    margin-left: -543px;
+    margin-left: 0;
+    left: auto;
     height: 100%;
 
     &.mobile {

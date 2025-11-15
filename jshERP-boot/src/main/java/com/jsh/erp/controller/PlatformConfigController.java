@@ -106,7 +106,7 @@ public class PlatformConfigController extends BaseController {
             res = platformConfig.getPlatformValue();
         } catch(Exception e){
             logger.error(e.getMessage(), e);
-            res = "ERP系统";
+            res = "垃圾回收ERP";
         }
         return res;
     }
@@ -126,7 +126,7 @@ public class PlatformConfigController extends BaseController {
             res = platformConfig.getPlatformValue();
         } catch(Exception e){
             logger.error(e.getMessage(), e);
-            res = "#";
+            res = "1";
         }
         return res;
     }
