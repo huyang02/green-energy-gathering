@@ -1,90 +1,160 @@
-# 项目总述
-* 很多人说管伊佳ERP（原名：华夏ERP，英文名：jshERP）是目前人气领先的国产ERP系统
-* 虽然目前只有进销存+财务+生产的功能，但后面将会推出ERP的全部功能，有兴趣请帮点一下 **Star** 哦
-* **官网地址：http://www.gyjerp.com  商务或技术交流，请联系QQ：752718920 微信：shenhua861584**
-* 对物联网感兴趣的朋友欢迎关注我们的新开源系统：[管伊佳物联](https://gitee.com/jishenghua/gyj-iot)
+# 绿聚能ERP
 
-# 网络版介绍
-* 推荐使用网络版（198元1年）淘宝链接：https://item.taobao.com/item.htm?id=674169489573
-* 平台地址：http://cloud.gyjerp.com 欢迎大家注册租户进行使用
-* 网络版手机端请扫描下方二维码
+> 专业的企业资源计划管理系统
 
-![输入图片说明](https://cloud.gyjerp.com/static/android-code.png)
-![输入图片说明](https://cloud.gyjerp.com/static/iphone-code.png)
-![输入图片说明](https://cloud.gyjerp.com/static/weixin-code.png)
+## 项目简介
 
-# 定制和插件
-* 如有ERP私人定制需求，请将需求整理成文档，发给邮箱： **752718920@qq.com** ，我会及时回复哒
-* 如需更多功能，欢迎购买作者小店的插件 https://shop104070207.taobao.com/ 谢谢支持
+绿聚能ERP是一款功能完善的开源ERP系统，专注于进销存+财务+生产功能，为中小企业提供信息化管理解决方案。
 
-# 开发初衷
-* 管伊佳ERP立志为中小企业提供开源好用的ERP软件，降低企业的信息化成本
-* 个人开发者也可以使用管伊佳ERP进行二次开发，加快完成开发任务
-* 初学JAVA的小伙伴可以下载源代码来进行学习交流
+## 主要功能
 
-# 技术框架
-* 核心框架：SpringBoot 2.0.0
-* 持久层框架：Mybatis 1.3.2
-* 日志管理：SLF4J 1.7
-* 前端框架：Vue 2.7.16
-* UI框架: Ant-Design-Vue 1.5.2
-* 模板框架: Jeecg-Boot 2.2.0
-* 项目管理框架: Maven 3.3.9
+### 核心模块
+- **零售管理** - 零售收银、零售退货
+- **采购管理** - 采购订单、采购入库、采购退货、采购申请
+- **销售管理** - 销售订单、销售出库、销售退货
+- **仓库管理** - 调拨出库、组装单、拆卸单、其他入库/出库
+- **财务管理** - 收款单、付款单、预收单、预付单、转账单、资金调拨
+- **报表查询** - 丰富的统计报表和数据分析
+- **商品管理** - 商品信息、商品类别、多单位、序列号管理
+- **基本资料** - 供应商、客户、仓库、账户、收支项目管理
+- **系统管理** - 用户、角色、权限、机构、日志管理
 
-# 开发环境
-建议开发者使用以下环境，可以避免版本带来的问题
-* IDE: IntelliJ IDEA 2025.1.4.1
-* DB: Mysql 8.0.24
-* JDK: JDK 1.8
-* Node: Node 20.17.0
-* Maven: Maven 3.3.9
-* Redis: 6.2.1
-* Nginx: 1.12.2 
+## 技术架构
 
-# 服务器环境
-* 数据库：Mysql8.0.24
-* JAVA平台：JRE1.8
-* Redis库：redis6.2.1
-* Nginx代理：nginx1.12.2
-* 操作系统：Windows、Linux等
+### 后端技术
+- SpringBoot 2.0.0
+- Mybatis 1.3.2
+- SLF4J 1.7
+- MySQL 8.0.24
+- Redis 6.2.1
 
-# 配套资料
-* 需要用户手册请访问这里 https://www.gyjerp.com/doc/archive/user-manual.html
-* 需要接口文档请查看这里 https://www.gyjerp.com/doc/archive/apidoc.html
-* 喜欢视频教程可以看这里 https://space.bilibili.com/540003552/channel/series 
-* 为方便大家搭建运行环境，分享了下载地址 https://pan.baidu.com/s/1jlild9uyGdQ7H2yaMx76zw  提取码:814g
-* 不会打包的小伙伴，请下载此打包后的文件 https://share.weiyun.com/NDJNLhry 密码：vd3aig
-* 不会部署的小伙伴，请参考部署教程 https://www.gyjerp.com/doc/archive/deploy.html
-* 部署后登录系统的默认租户账号：jsh，默认超管账户：admin，默认密码均为：123456
+### 前端技术
+- Vue 2.7.16
+- Ant-Design-Vue 1.5.2
+- Jeecg-Boot 2.2.0
+- Node 20.17.0
 
-# 开源说明
-* 本系统100%开源，遵守Apache-2.0协议，企业可以商用
-* 支持全球73种语言，在登录后右上角“界面设置”页面进行切换
+## 快速开始
 
-# 系统美图
-* 首页
-![输入图片说明](jshERP-web/public/static/screenshot/1.jpg)
-* 零售管理
-![输入图片说明](jshERP-web/public/static/screenshot/2.jpg)
-* 采购管理
-![输入图片说明](jshERP-web/public/static/screenshot/3.jpg)
-* 销售管理
-![输入图片说明](jshERP-web/public/static/screenshot/4.jpg)
-* 仓库管理
-![输入图片说明](jshERP-web/public/static/screenshot/5.jpg)
-* 财务管理
-![输入图片说明](jshERP-web/public/static/screenshot/6.jpg)
-* 报表查询
-![输入图片说明](jshERP-web/public/static/screenshot/7.jpg)
-* 商品管理
-![输入图片说明](jshERP-web/public/static/screenshot/8.jpg)
-* 基本资料
-![输入图片说明](jshERP-web/public/static/screenshot/9.jpg)
-* 系统管理
-![输入图片说明](jshERP-web/public/static/screenshot/10.jpg)
+### 环境要求
+- JDK 1.8
+- Node.js 20.17.0
+- MySQL 8.0.24
+- Redis 6.2.1
+- Maven 3.3.9
 
-# 如何支持
-* 开源不易，坚持更难！如果您觉得管伊佳ERP不错，不用请作者喝咖啡。
-* 您可以将我们的云平台地址：https://cloud.gyjerp.com 发给您的家人或朋友，只要是开店的、办厂的、做批发的都可以用得上。
-* 您可以到我们自营的拼多多商城进行支持：https://mobile.pinduoduo.com/mall_page.html?mall_id=375313371
-* 以上将是对我们开源最大的支持！在此表示感谢！
+### 前端启动
+
+```bash
+cd jshERP-web
+
+# 安装依赖
+yarn install
+
+# 启动开发服务器
+yarn serve
+
+# 编译生产版本
+yarn build
+```
+
+### 后端启动
+
+```bash
+# 1. 导入数据库
+mysql -u root -p jsh_erp < jshERP-boot/docs/jsh_erp.sql
+
+# 2. 修改配置文件
+# 编辑 jshERP-boot/src/main/resources/application.properties
+# 配置数据库连接和Redis连接
+
+# 3. 启动后端服务
+# 在IDEA中运行 ErpApplication.java
+# 或使用命令: mvn spring-boot:run
+```
+
+### 默认账号
+
+- **租户账号**: jsh / 123456
+- **管理员**: admin / 123456
+
+## 系统特色
+
+- ✅ **100%开源** - 遵守Apache-2.0协议，可免费商用
+- ✅ **多语言支持** - 支持73种语言
+- ✅ **多租户架构** - 支持SaaS模式
+- ✅ **功能完善** - 涵盖ERP核心功能
+- ✅ **易于定制** - 清晰的代码结构，方便二次开发
+
+## 项目结构
+
+```
+JSH_ERP/
+├── jshERP-boot/           # 后端项目
+│   ├── src/main/java/
+│   ├── src/main/resources/
+│   └── docs/
+├── jshERP-web/            # 前端项目
+│   ├── public/
+│   ├── src/
+│   └── package.json
+├── 绿聚能ERP-开发文档.md   # 详细开发文档
+└── README.md
+```
+
+## 文档说明
+
+详细的开发、部署和使用文档，请查看：
+
+📖 **[绿聚能ERP-开发文档.md](./绿聚能ERP-开发文档.md)**
+
+该文档包含：
+- 详细的环境搭建指南
+- 前后端开发教程
+- API接口说明
+- 部署指南
+- 常见问题解答
+- 有用的学习资源链接
+
+## 有用的资源
+
+### 学习资源
+- **Node.js安装教程**: https://blog.csdn.net/Coin_Collecter/article/details/136484312
+- **开发环境打包下载**: https://pan.baidu.com/s/1jlild9uyGdQ7H2yaMx76zw (提取码: 814g)
+- **打包后文件下载**: https://share.weiyun.com/NDJNLhry (密码: vd3aig)
+
+### 技术文档
+- Vue.js文档: https://cn.vuejs.org/v2/guide
+- Ant Design Vue: https://vuecomponent.github.io/ant-design-vue/docs/vue/introduce-cn
+- Spring Boot文档: https://spring.io/projects/spring-boot
+
+## 开发环境
+
+建议使用以下开发环境：
+- IDE: IntelliJ IDEA 2025.1.4.1
+- DB: Mysql 8.0.24
+- JDK: JDK 1.8
+- Node: Node 20.17.0
+- Maven: Maven 3.3.9
+- Redis: 6.2.1
+
+## 系统截图
+
+详细的系统截图，请查看开发文档。
+
+## 开源协议
+
+本项目遵守 Apache-2.0 协议。
+
+## 更新日志
+
+### v3.5.0 (绿聚能版)
+- 删除所有商业广告信息
+- 修改项目名称为绿聚能ERP
+- 移除百度统计代码
+- 整合开发资源到独立文档
+- 优化用户体验
+
+---
+
+**注意**: 本系统专注于核心功能使用，已删除所有推广和广告内容。

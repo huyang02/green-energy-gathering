@@ -125,6 +125,7 @@ public class PlatformConfigController extends BaseController {
             PlatformConfig platformConfig = platformConfigService.getInfoByKey(platformKey);
             res = platformConfig.getPlatformValue();
         } catch(Exception e){
+
             logger.error(e.getMessage(), e);
             res = "1";
         }
