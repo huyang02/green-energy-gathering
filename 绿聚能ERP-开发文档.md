@@ -159,35 +159,6 @@ tenant.tryDayLimit=3000
 
 ---
 
-## 有用的资源链接
-
-### 学习资源
-
-#### 视频教程
-- B站教程: https://space.bilibili.com/540003552/channel/series
-
-#### 文档资源
-- 原项目用户手册: https://www.gyjerp.com/doc/archive/user-manual.html
-- 原项目接口文档: https://www.gyjerp.com/doc/archive/apidoc.html
-- 原项目部署教程: https://www.gyjerp.com/doc/archive/deploy.html
-
-#### 工具下载
-- 开发环境打包下载（百度网盘）:
-  - 链接: https://pan.baidu.com/s/1jlild9uyGdQ7H2yaMx76zw
-  - 提取码: 814g
-
-- 打包后文件下载（微云）:
-  - 链接: https://share.weiyun.com/NDJNLhry
-  - 密码: vd3aig
-
-### 技术文档
-
-- Vue.js官方文档: https://cn.vuejs.org/v2/guide
-- Ant Design Vue: https://vuecomponent.github.io/ant-design-vue/docs/vue/introduce-cn
-- Spring Boot官方文档: https://spring.io/projects/spring-boot
-
----
-
 ## 目录结构
 
 ### 前端项目结构
