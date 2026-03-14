@@ -26,14 +26,7 @@
     <!-- update-end author:sunjianlei date:20200219 for: 菜单搜索改为动态组件，在手机端呈现出弹出框 -->
     <!-- update-end author:sunjianlei date:20191220 for: 解决全局样式冲突的问题 -->
     <!-- update_end  author:zhaoxin date:20191129 for: 做头部菜单栏导航 -->
-    <span class="action">
-      <a-tooltip>
-        <template slot="title">官方网站</template>
-        <a target="_blank" :href="systemUrl">
-          <a-icon type="bank" style="font-size: 16px;" />
-        </a>
-      </a-tooltip>
-    </span>
+    <!-- 官方网站已删除 -->
     <header-notice class="action"/>
     <a-dropdown v-if="isDesktop()">
       <span class="action ant-dropdown-link user-dropdown-menu">
@@ -81,8 +74,7 @@
         // update-begin author:sunjianlei date:20200219 for: 头部菜单搜索规范命名 --------------
         searchMenuOptions:[],
         searchMenuComp: 'span',
-        searchMenuVisible: false,
-        systemUrl: window.SYS_URL
+        searchMenuVisible: false
         // update-begin author:sunjianlei date:20200219 for: 头部菜单搜索规范命名 --------------
       }
     },

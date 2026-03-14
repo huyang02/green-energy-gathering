@@ -116,18 +116,6 @@ JSH_ERP/
 - 常见问题解答
 - 有用的学习资源链接
 
-## 有用的资源
-
-### 学习资源
-- **Node.js安装教程**: https://blog.csdn.net/Coin_Collecter/article/details/136484312
-- **开发环境打包下载**: https://pan.baidu.com/s/1jlild9uyGdQ7H2yaMx76zw (提取码: 814g)
-- **打包后文件下载**: https://share.weiyun.com/NDJNLhry (密码: vd3aig)
-
-### 技术文档
-- Vue.js文档: https://cn.vuejs.org/v2/guide
-- Ant Design Vue: https://vuecomponent.github.io/ant-design-vue/docs/vue/introduce-cn
-- Spring Boot文档: https://spring.io/projects/spring-boot
-
 ## 开发环境
 
 建议使用以下开发环境：

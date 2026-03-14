@@ -12,9 +12,9 @@
         :type="collapsed ? 'menu-fold' : 'menu-unfold'"
         @click="toggle"></a-icon>
 
-      <span v-if="device === 'desktop'" class="company-name">{{ companyName }}</span>
-      <span v-else>{{ systemTitle }}</span>
-      <jump-info ref="jumpModal"></jump-info>
+      <span v-if="device === 'desktop'" class="company-name">绿聚能ERP</span>
+      <span v-else>绿聚能ERP</span>
+      <!-- jump-info 已删除 -->
       <user-menu :theme="theme" @searchGlobalHeader="searchGlobalHeader" />
     </div>
     <!-- 顶部导航栏模式 -->
@@ -42,7 +42,6 @@
 </template>
 
 <script>
-  import JumpInfo from './JumpInfo'
   import UserMenu from '../tools/UserMenu'
   import SMenu from '../menu/'
   import Logo from '../tools/Logo'
@@ -52,7 +51,6 @@
   export default {
     name: 'GlobalHeader',
     components: {
-      JumpInfo,
       UserMenu,
       SMenu,
       Logo
@@ -88,7 +86,7 @@
       return {
         headerBarFixed: false,
         systemTitle: window.SYS_TITLE,
-        companyName: '',
+        companyName: '绿聚能ERP', // 默认公司名称
         topMenuStyle: {
           headerIndexLeft: {},
           topNavHeader: {},
@@ -116,17 +114,12 @@
       if (this.mode === 'topmenu') {
         this.buildTopMenuStyle()
       }
-      if(window.location.host === 'cloud.huaxiaerp.vip' || window.location.host === 'cloud.huaxiaerp.com') {
-        this.showJump()
-      }
+      // 跳转提示已删除
     },
     created () {
       this.initSystemConfig()
     },
     methods: {
-      showJump() {
-        this.$refs.jumpModal.handleShow()
-      },
       handleScroll() {
         if (this.autoHideHeader) {
           let scrollTop = window.pageYOffset || document.documentElement.scrollTop || document.body.scrollTop

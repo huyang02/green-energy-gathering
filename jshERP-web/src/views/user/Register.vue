@@ -68,8 +68,7 @@
       <div class="login-copyright" v-if="device === 'mobile'">
         <a-row>
           <a-col>
-            © 2015-2030 Powered By
-            <a style="color:#00458a;" :href="systemUrl" target="_blank">官方网站</a>
+            © 2015-2030 绿聚能ERP
           </a-col>
         </a-row>
       </div>
@@ -107,7 +106,6 @@
     data() {
       return {
         systemTitle: window.SYS_TITLE,
-        systemUrl: window.SYS_URL,
         form: null,
         uuid:'',
         randCodeImage:'',

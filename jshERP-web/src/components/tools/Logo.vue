@@ -1,6 +1,6 @@
 <template>
   <div class="logo">
-    <h1 v-if="showTitle">{{ title }}</h1>
+    <h1 v-if="showTitle">绿聚能ERP</h1>
   </div>
 </template>
 

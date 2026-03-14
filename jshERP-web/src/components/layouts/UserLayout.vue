@@ -19,26 +19,9 @@
       </div>
     </div>
     <div class="footer" v-if="device === 'desktop'">
-      <p>仅作团队作品演示作用</p>
+      <p>绿聚能ERP - 专业的企业资源计划管理系统</p>
     </div>
-    <a-modal v-model="isAndroidShow" title="微信扫一扫下载安卓版" width="200" centered>
-      <template slot="footer">
-        <a-button key="back" @click="handleAndroidCancel">取消</a-button>
-      </template>
-      <div class="platform-modal"><img src="/static/android-code.png" style="width:200px" /></div>
-    </a-modal>
-    <a-modal v-model="isIphoneShow" title="微信扫一扫下载iPhone版" width="200" centered>
-      <template slot="footer">
-        <a-button key="back" @click="handleIphoneCancel">取消</a-button>
-      </template>
-      <div class="platform-modal"><img src="/static/iphone-code.png" style="width:200px" /></div>
-    </a-modal>
-    <a-modal v-model="isMiniProgramShow" title="微信扫一扫使用小程序版" width="200" centered>
-      <template slot="footer">
-        <a-button key="back" @click="handleMiniProgramCancel">取消</a-button>
-      </template>
-      <div class="platform-modal"><img src="/static/weixin-code.png" style="width:200px;" /></div>
-    </a-modal>
+    <!-- 移动端下载弹窗已删除 -->
   </div>
 </template>
 
@@ -53,11 +36,7 @@
     data () {
       return {
         systemTitle: window.SYS_TITLE,
-        systemUrl: window.SYS_URL,
-        isShowRight: false,
-        isAndroidShow: false,
-        isIphoneShow: false,
-        isMiniProgramShow: false,
+        isShowRight: false
       }
     },
     mounted () {
@@ -67,32 +46,10 @@
       document.body.classList.remove('userLayout')
     },
     created () {
-      let host = window.location.host
-      if(host === 'cloud.gyjerp.com') {
-        this.isShowRight = true
-      } else {
-        this.isShowRight = false
-      }
+      // 官网检查已删除，默认不显示右侧内容
+      this.isShowRight = false
     },
     methods: {
-      handleAndroidCancel() {
-        this.isAndroidShow = false
-      },
-      handleIphoneCancel() {
-        this.isIphoneShow = false
-      },
-      handleMiniProgramCancel() {
-        this.isMiniProgramShow = false
-      },
-      openAndroid() {
-        this.isAndroidShow = true
-      },
-      openIPhone() {
-        this.isIphoneShow = true
-      },
-      openMiniProgram() {
-        this.isMiniProgramShow = true
-      }
     }
   }
 </script>
